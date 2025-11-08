@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ pet.name }} Details{% endblock %}
+{% block content %}
+<div class="card mx-auto shadow" style="max-width: 500px;">
+  <img src="{{ pet.image_url or 'https://placekitten.com/500/300' }}" class="card-img-top" alt="{{ pet.name }}">
+  <div class="card-body text-center">
+    <h3>{{ pet.name }}</h3>
+    <p><strong>Species:</strong> {{ pet.species }}</p>
+    <p><strong>Age:</strong> {{ pet.age }} years</p>
+    <p>{{ pet.description }}</p>
+
+    {% if pet.adopted %}
+      <span class="badge bg-secondary">Already Adopted</span>
+    {% else %}
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('adopt', pet_id=pet.id) }}" class="btn btn-success">Adopt Me ❤️</a>
+      {% else %}
+        <p class="text-muted mt-3">Please <a href="{{ url_for('login') }}">login</a> to adopt this pet.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
